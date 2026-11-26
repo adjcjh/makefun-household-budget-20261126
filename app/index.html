@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Juniper Ledger — a household budget site with a dashboard, ledger, budgets, bills, savings goals and reports.">
+<title>Juniper Ledger — Household Budget</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#app">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="#/" data-route="/">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="14" fill="#14532d"/><path d="M10 21c4-1 8-5 9-11 3 3 3 9-1 12-3 2-6 1-8-1Z" fill="#bbf7d0"/><path d="M10 21c3-4 6-7 9-11" stroke="#14532d" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    <span>Juniper Ledger</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#/" data-route="/">Overview</a>
+    <a href="#/transactions" data-route="/transactions">Transactions</a>
+    <a href="#/budgets" data-route="/budgets">Budgets</a>
+    <a href="#/bills" data-route="/bills">Bills</a>
+    <a href="#/goals" data-route="/goals">Goals</a>
+    <a href="#/reports" data-route="/reports">Reports</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer class="site-footer">
+  <p>Juniper Ledger · The Marin Household · Figures in USD, June–November 2026. A demonstration budget with fictional data — every total is calculated live from the ledger.</p>
+</footer>
+</body>
+</html>

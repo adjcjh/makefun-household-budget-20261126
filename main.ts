@@ -14,7 +14,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
@@ -30,6 +30,12 @@ if (!existsSync(join(here, 'app', 'index.html'))) {
 }
 if (!existsSync(join(here, 'screenshots'))) {
   throw new Error('screenshots/ is missing: add 3 or 4 PNG/JPEG screenshots of the running site');
+}
+// The brief wants 3 or 4 screenshots; an empty screenshots/ folder would
+// hand in a dossier with no cover image, so name that here too.
+const shotCount = readdirSync(join(here, 'screenshots')).filter((f) => /\.(png|jpe?g)$/i.test(f)).length;
+if (shotCount < 3 || shotCount > 4) {
+  throw new Error(`screenshots/ holds ${shotCount} images: the brief asks for 3 or 4 PNG/JPEG screenshots`);
 }
 
 mkdirSync(out, { recursive: true });
